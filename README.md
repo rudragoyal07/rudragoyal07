@@ -1,16 +1,60 @@
-## Hi there 👋
+<p align="center">
+  <a href="https://github.com/Ibrahim2750mi/Liquid-Red/pull/45"><img width="100%" src="./assets/rudra.svg" alt="Rudra Goyal • Mechanical Engineering at IIT Roorkee • @rudragoyal07"></a>
+</p>
 
-<!--
-**rudragoyal07/rudragoyal07** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <a href="https://www.linkedin.com/in/rudragoyal07/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/rudragoyal07?tab=repositories"><strong>Repositories</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/search?q=author%3Arudragoyal07+is%3Apr+is%3Apublic&amp;type=pullrequests"><strong>Pull requests</strong></a>
+</p>
 
-Here are some ideas to get you started:
+I build interactive websites and work on **3D graphics in Python**. The sphere above comes from the `Mesh.sphere()` function I contributed to Liquid-Red.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Highlights
+
+- 🎓 **[OPJEMS Scholar, 2026](https://opjems.com/src/pdf/engineering-list.pdf#page=1)** · My **STEELLITE** proposal pairs steel sheets with a recycled polymer honeycomb core to make truck bodies lighter.
+- 🧑‍💻 **[OpenAI Student Collective](https://www.linkedin.com/posts/rudragoyal07_openai-openaistudentcollective-artificialintelligence-activity-7500885936944377856-aCrt)** · As Campus Lead at IIT Roorkee, I run AI workshops and studio sessions.
+- 🚀 **E-Cell IIT Roorkee** · I coordinate founder outreach and startup participation for E-Summit’s Startup Expo.
+- 🏠 **HOMA** · As a **Development Intern**, I helped build the household management platform, including recurring tasks, task history and notes.
+
+## Selected projects
+
+- **[Liquid-Red](https://github.com/Ibrahim2750mi/Liquid-Red)** · I’m helping develop this Python 3D engine. Once it’s ready, I’ll build my own game with it.
+- **Deepfake Detector** · An individual project to detect manipulated faces in images and videos. I’ll develop the full implementation on a single branch and submit it for evaluation.
+- **[MIESS website](https://github.com/rudragoyal07/Website-for-MIESS)** · Five robotic arms assemble our engineering society’s initials. I used [inverse kinematics](https://github.com/rudragoyal07/Website-for-MIESS/blob/main/src/assembly.js) to calculate how each elbow should bend.
+- **[ResourceX AI](https://github.com/rudragoyal07/ResourceX-AI)** · I designed how hospitals and NGOs could request and share emergency supplies, then deployed our team’s prototype. [Live demo ↗](https://resourcexai.netlify.app/)
+- **[Paint Tool](https://github.com/rudragoyal07/Paint-tool)** · A browser canvas for freehand drawing, shapes and text, with undo, redo and export. [Try it ↗](https://paint-tool-by-rudra.netlify.app/paint)
+- **[Personal portfolio](https://github.com/rudragoyal07/My-Portfolio-Website)** · Particles follow your cursor and GSAP animates the page as you scroll.
+
+## Open-source contributions
+
+- **[Liquid-Red · #45](https://github.com/Ibrahim2750mi/Liquid-Red/pull/45)** `Merged` · Added a Python mesh class that validates triangles, caches face normals and generates boxes, planes, cylinders, cones and spheres.
+
+## GitHub statistics
+
+<p>
+  <a href="https://github.com/rudragoyal07?tab=overview"><img src="./assets/activity.svg" width="404" alt="12 Dec 2026 • 31 contributions in the past year, 4 non-fork repositories, 2 forks, 2 public pull requests and 1 merged"></a>
+  <a href="https://github.com/rudragoyal07?tab=repositories&amp;type=source"><img src="./assets/languages.svg" width="404" alt="Source bytes across 4 public repositories excluding forks • JavaScript 70.6%, CSS 16.8%, HTML 12.6%"></a>
+</p>
+
+## Core technologies
+
+<p>
+  <img src="./assets/python.svg" alt="Python">
+  <img src="./assets/javascript.svg" alt="JavaScript">
+  <img src="./assets/cpp.svg" alt="C++">
+  <img src="./assets/numpy.svg" alt="NumPy">
+  <img src="./assets/html.svg" alt="HTML5">
+  <img src="./assets/css.svg" alt="CSS">
+  <img src="./assets/git.svg" alt="Git">
+</p>
+
+## Skills
+
+| Area | Tools and techniques |
+| --- | --- |
+| Web development | JavaScript, HTML, CSS, Canvas API, SVG, GSAP |
+| 3D graphics | Python, NumPy, triangle meshes, surface normals, inverse kinematics |
+| Data and ML | pandas, Seaborn, scikit-learn |
+| Mechanical design | SolidWorks, mechanism design, material selection |
+| Product development | User flows, interface design, prototyping, deployment on Netlify |
