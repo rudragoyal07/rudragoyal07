@@ -8,7 +8,7 @@
   <a href="https://github.com/search?q=author%3Arudragoyal07+is%3Apr+is%3Apublic&amp;type=pullrequests"><strong>Pull requests</strong></a>
 </p>
 
-I build interactive websites and work on **3D graphics in Python**. The sphere above comes from the `Mesh.sphere()` function I contributed to Liquid-Red.
+I build interactive websites and use Python for **3D graphics** and **computer vision**. The sphere above comes from `Mesh.sphere()`, a function I contributed to Liquid-Red.
 
 ## Highlights
 
@@ -20,7 +20,7 @@ I build interactive websites and work on **3D graphics in Python**. The sphere a
 ## Selected projects
 
 - **[Liquid-Red](https://github.com/Ibrahim2750mi/Liquid-Red)** · I’m helping develop this Python 3D engine. Once it’s ready, I’ll build my own game with it.
-- **Deepfake Detector** · An individual project to detect manipulated faces in images and videos. I’ll develop the full implementation on a single branch and submit it for evaluation.
+- **Deepfake Detector** · I built the first stage with OpenCV and MediaPipe. It samples one video frame per second, detects faces and saves each crop with its timestamp. I’m developing the full detector on a single branch for individual evaluation.
 - **[MIESS website](https://github.com/rudragoyal07/Website-for-MIESS)** · Five robotic arms assemble our engineering society’s initials. I used [inverse kinematics](https://github.com/rudragoyal07/Website-for-MIESS/blob/main/src/assembly.js) to calculate how each elbow should bend.
 - **[ResourceX AI](https://github.com/rudragoyal07/ResourceX-AI)** · I designed how hospitals and NGOs could request and share emergency supplies, then deployed our team’s prototype. [Live demo ↗](https://resourcexai.netlify.app/)
 - **[Paint Tool](https://github.com/rudragoyal07/Paint-tool)** · A browser canvas for freehand drawing, shapes and text, with undo, redo and export. [Try it ↗](https://paint-tool-by-rudra.netlify.app/paint)
@@ -33,9 +33,11 @@ I build interactive websites and work on **3D graphics in Python**. The sphere a
 ## GitHub statistics
 
 <p>
-  <a href="https://github.com/rudragoyal07?tab=overview"><img src="https://raw.githubusercontent.com/rudragoyal07/rudragoyal07/profile-stats/assets/activity.svg" width="404" alt="Contributions visible on my public GitHub calendar over the past 12 months, public repositories, forks, pull requests and merges"></a>
+  <a href="https://github.com/rudragoyal07?tab=overview"><img src="https://raw.githubusercontent.com/rudragoyal07/rudragoyal07/profile-stats/assets/activity.svg?v=2" width="404" alt="GitHub calendar contributions, active days and longest streak over the past year, plus public repositories, forks and pull requests"></a>
   <a href="https://github.com/rudragoyal07?tab=repositories&amp;type=source"><img src="https://raw.githubusercontent.com/rudragoyal07/rudragoyal07/profile-stats/assets/languages.svg" width="404" alt="Languages by source file size across public projects, excluding forks and this profile"></a>
 </p>
+
+<sub>My <a href="https://github.com/rudragoyal07/rudragoyal07/blob/main/scripts/profile_stats.py">Python script</a> checks for updates hourly with <a href="https://github.com/rudragoyal07/rudragoyal07/actions/workflows/profile-stats.yml">GitHub Actions</a>.</sub>
 
 ## Core technologies
 
@@ -55,6 +57,7 @@ I build interactive websites and work on **3D graphics in Python**. The sphere a
 | --- | --- |
 | Web development | JavaScript, HTML, CSS, Canvas API, SVG, GSAP |
 | 3D graphics | Python, NumPy, triangle meshes, surface normals, inverse kinematics |
+| Computer vision | OpenCV, MediaPipe, face detection, image tensors and filters in PyTorch |
 | Data and ML | pandas, Seaborn, scikit-learn |
 | Mechanical design | SolidWorks, mechanism design, material selection |
 | Product development | User flows, interface design, prototyping, deployment on Netlify |

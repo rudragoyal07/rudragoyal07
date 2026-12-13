@@ -6,6 +6,7 @@ import time
 import urllib.error
 import urllib.request
 from collections import Counter
+from datetime import date
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -17,7 +18,10 @@ QUERY = """
 query ProfileStats($login: String!, $cursor: String, $prs: String!, $merged: String!) {
   user(login: $login) {
     contributionsCollection {
-      contributionCalendar { totalContributions }
+      contributionCalendar {
+        totalContributions
+        weeks { contributionDays { date contributionCount } }
+      }
     }
     repositories(first: 50, after: $cursor, ownerAffiliations: [OWNER], privacy: PUBLIC) {
       pageInfo { hasNextPage endCursor }
@@ -58,6 +62,26 @@ def fetch(cursor):
             time.sleep(3 * (attempt + 1))
 
 
+def calendar_stats(calendar):
+    # Use the calendar total as returned by GitHub. Anonymized contributions
+    # visible on the profile are already included and must not be added twice.
+    days = set()
+    for week in calendar["weeks"]:
+        for day in week["contributionDays"]:
+            count = day["contributionCount"]
+            if type(count) is not int or count < 0:
+                raise ValueError("Invalid daily contribution count")
+            if count:
+                days.add(date.fromisoformat(day["date"]).toordinal())
+    longest = streak = 0
+    previous = None
+    for day in sorted(days):
+        streak = streak + 1 if previous == day - 1 else 1
+        longest = max(longest, streak)
+        previous = day
+    return calendar["totalContributions"], len(days), longest
+
+
 def collect(get_page=fetch):
     cursor = None
     repos = {}
@@ -84,8 +108,10 @@ def collect(get_page=fetch):
             sources += 1
         for edge in languages["edges"]:
             totals[edge["node"]["name"]] += edge["size"]
-    counts = [data["user"]["contributionsCollection"]["contributionCalendar"]["totalContributions"],
-              len(repos) - forks, forks, data["prs"]["issueCount"], data["merged"]["issueCount"]]
+    calendar = data["user"]["contributionsCollection"]["contributionCalendar"]
+    annual, active, longest = calendar_stats(calendar)
+    counts = [annual, len(repos) - forks, forks, data["prs"]["issueCount"],
+              data["merged"]["issueCount"], active, longest]
     if any(type(v) is not int or v < 0 for v in counts) or counts[4] > counts[3]:
         raise ValueError("Invalid GitHub statistics")
     return counts, sources, totals
@@ -127,18 +153,25 @@ ICONS = [
 
 
 def activity(counts):
-    annual, original, forks, prs, merged = counts
-    labels = ["Non-fork repos", "Forks", "Pull requests", "PRs merged"]
-    desc = (f"{annual} contributions on the public GitHub calendar in the past year. {original} public non-fork "
+    annual, original, forks, prs, merged, active, longest = counts
+    labels = ["Non-fork repos", "Forks", "Public PRs", "Merged PRs"]
+    active_label = f"{active} active " + ("day" if active == 1 else "days")
+    duration = f"{longest} " + ("day" if longest == 1 else "days")
+    desc = (f"{annual} contributions across {active_label} in the past year. "
+            f"The longest streak was {duration}. {original} public non-fork "
             f"repositories, {forks} forks and {prs} public pull requests, {merged} merged.")
     size = min(34, 129 / len(str(annual)))
     lines = [
+        '<rect x="212" y="18" width="170" height="31" rx="9" fill="#132c3d" stroke="#285060"/>',
+        '<path d="M234 25l-9 10h6l-2 7 9-11h-6z" fill="#65e7da"/>',
+        text("Best streak", 244, 38, 12, "#c8d9e8"),
+        text(duration, 372, 38, 12, "#75f0da", 700, "end"),
         '<circle cx="77" cy="128" r="53" fill="none" stroke="url(#ring)" stroke-width="4.5"/>',
         '<circle cx="77" cy="128" r="46.6" fill="none" stroke="#6277a8" stroke-dasharray="1.2 4.9"/>',
         text(annual, 77, 133, size, weight=700, align="middle"),
         text("contributions", 77, 150, 11.3, "#b5c4de", align="middle"),
     ]
-    for i, (label, count, icon) in enumerate(zip(labels, counts[1:], ICONS)):
+    for i, (label, count, icon) in enumerate(zip(labels, counts[1:5], ICONS)):
         y = 86 + 30 * i
         lines.extend([
             f'<path transform="translate(159 {y-13}) scale(.86)" d="{icon}" fill="none" '
@@ -146,7 +179,7 @@ def activity(counts):
             text(label, 185, y, 14.2, "#e2e9f8"),
             text(count, 379, y, 16, weight=700, align="end"),
         ])
-    return card("Public activity", "Contributions in the past 12 months", desc, "\n".join(lines))
+    return card("GitHub activity", f"Past year · {active_label}", desc, "\n".join(lines))
 
 
 def languages(sources, totals):
