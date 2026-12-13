@@ -2,7 +2,7 @@ name: Refresh profile statistics
 
 on:
   schedule:
-    - cron: '45 1 * * *' # 07:15 India time
+    - cron: '45 * * * *' # Hourly at :15 in India
   workflow_dispatch:
   push:
     branches: [main]
@@ -29,9 +29,25 @@ jobs:
       - name: Read public GitHub data and render both cards
         env:
           GH_TOKEN: ${{ github.token }}
+          PROFILE_OUTPUT: ${{ runner.temp }}/cards
         run: python3 scripts/profile_stats.py
-      - name: Publish changed statistics
+      - name: Publish changed cards outside the contribution graph
+        shell: bash
         run: |
+          # Keeping generated files off main prevents each refresh from
+          # adding a contribution and triggering another change next time.
+          if git ls-remote --exit-code --heads origin refs/heads/profile-stats > /dev/null; then
+            git fetch --no-tags --depth=1 origin refs/heads/profile-stats
+            git switch --detach FETCH_HEAD
+          elif [[ $? == 2 ]]; then
+            git switch --orphan profile-stats
+          else
+            echo "Cannot read the current stats branch." >&2
+            exit 1
+          fi
+
+          mkdir -p assets
+          cp "$RUNNER_TEMP/cards/activity.svg" "$RUNNER_TEMP/cards/languages.svg" assets/
           git add -- assets/activity.svg assets/languages.svg
           if git diff --cached --quiet; then
             echo "Statistics are unchanged."
@@ -40,4 +56,4 @@ jobs:
           git config --local user.name 'Rudra Goyal'
           git config --local user.email '248852757+rudragoyal07@users.noreply.github.com'
           git commit -m 'Refresh profile statistics'
-          git push origin HEAD:main
+          git push origin HEAD:refs/heads/profile-stats

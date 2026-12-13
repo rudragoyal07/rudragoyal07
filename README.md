@@ -33,8 +33,8 @@ I build interactive websites and work on **3D graphics in Python**. The sphere a
 ## GitHub statistics
 
 <p>
-  <a href="https://github.com/rudragoyal07?tab=overview"><img src="./assets/activity.svg" width="404" alt="GitHub contributions over the past 12 months, public repositories, forks, pull requests and merges"></a>
-  <a href="https://github.com/rudragoyal07?tab=repositories&amp;type=source"><img src="./assets/languages.svg" width="404" alt="Languages by source file size across public projects, excluding forks and this profile"></a>
+  <a href="https://github.com/rudragoyal07?tab=overview"><img src="https://raw.githubusercontent.com/rudragoyal07/rudragoyal07/profile-stats/assets/activity.svg" width="404" alt="Contributions visible on my public GitHub calendar over the past 12 months, public repositories, forks, pull requests and merges"></a>
+  <a href="https://github.com/rudragoyal07?tab=repositories&amp;type=source"><img src="https://raw.githubusercontent.com/rudragoyal07/rudragoyal07/profile-stats/assets/languages.svg" width="404" alt="Languages by source file size across public projects, excluding forks and this profile"></a>
 </p>
 
 ## Core technologies

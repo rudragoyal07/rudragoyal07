@@ -2,20 +2,17 @@
 
 import json
 import os
-import subprocess
 import time
 import urllib.error
 import urllib.request
 from collections import Counter
-from datetime import datetime
 from html import escape
 from pathlib import Path
 from xml.etree import ElementTree as ET
-from zoneinfo import ZoneInfo
 
 LOGIN = "rudragoyal07"
 ROOT = Path(__file__).resolve().parents[1]
-ASSETS = ROOT / "assets"
+ASSETS = Path(os.environ.get("PROFILE_OUTPUT", ROOT / "assets"))
 QUERY = """
 query ProfileStats($login: String!, $cursor: String, $prs: String!, $merged: String!) {
   user(login: $login) {
@@ -129,11 +126,10 @@ ICONS = [
 ]
 
 
-def activity(counts, day):
+def activity(counts):
     annual, original, forks, prs, merged = counts
     labels = ["Non-fork repos", "Forks", "Pull requests", "PRs merged"]
-    date = day.strftime("%d %b %Y").lstrip("0")
-    desc = (f"{annual} contributions in the 12 months to {date}. {original} public non-fork "
+    desc = (f"{annual} contributions on the public GitHub calendar in the past year. {original} public non-fork "
             f"repositories, {forks} forks and {prs} public pull requests, {merged} merged.")
     size = min(34, 129 / len(str(annual)))
     lines = [
@@ -150,7 +146,7 @@ def activity(counts, day):
             text(label, 185, y, 14.2, "#e2e9f8"),
             text(count, 379, y, 16, weight=700, align="end"),
         ])
-    return card("Public activity", "12 months to " + date, desc, "\n".join(lines))
+    return card("Public activity", "Contributions in the past 12 months", desc, "\n".join(lines))
 
 
 def languages(sources, totals):
@@ -188,29 +184,18 @@ def languages(sources, totals):
     return card("Languages", subtitle, desc, "\n".join(body))
 
 
-def refresh(counts, sources, totals, day, previous_commit):
-    # Compare the values before changing the date. A refresh commit can itself
-    # add one contribution. Do not commit again just to count that contribution.
-    left = ASSETS / "activity.svg"
-    right = ASSETS / "languages.svg"
-    lang = languages(sources, totals)
-    old = ET.parse(left)
-    values = [int(t.text) for t in old.iter("{http://www.w3.org/2000/svg}text")
-              if t.text and t.text.isdigit()]
-    if values[1:] == counts[1:] and right.read_text() == lang:
-        delta = counts[0] - values[0]
-        if delta == 0 or (delta == 1 and previous_commit == "Refresh profile statistics"):
-            return False
-    act = activity(counts, day)
-    for svg in (act, lang):
+def render(counts, sources, totals):
+    # Keep output deterministic. The stats branch only needs a commit when
+    # GitHub returns different values, including a change of one contribution.
+    cards = {"activity.svg": activity(counts), "languages.svg": languages(sources, totals)}
+    for svg in cards.values():
         ET.fromstring(svg)
-    left.write_text(act, encoding="utf-8")
-    right.write_text(lang, encoding="utf-8")
-    return True
+    ASSETS.mkdir(parents=True, exist_ok=True)
+    for name, svg in cards.items():
+        (ASSETS / name).write_text(svg, encoding="utf-8")
 
 
 if __name__ == "__main__":
-    previous = subprocess.check_output(["git", "log", "-1", "--format=%s"], cwd=ROOT, text=True).strip()
-    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
-    changed = refresh(*collect(), today, previous)
-    print("Updated profile cards." if changed else "No new statistics.")
+    counts, sources, totals = collect()
+    render(counts, sources, totals)
+    print(f"Public calendar total: {counts[0]} contributions.")
