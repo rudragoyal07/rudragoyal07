@@ -14,6 +14,8 @@ I build interactive websites and use Python for **3D graphics** and **computer v
 
 ## Highlights
 
+<img align="right" width="42%" src="./assets/snack-break.gif" alt="A little bear munching on Kurkure">
+
 - 🎓 **[OPJEMS Scholar, 2026](https://opjems.com/src/pdf/engineering-list.pdf#page=1)** · My **STEELLITE** proposal pairs steel sheets with a recycled polymer honeycomb core to make truck bodies lighter.
 - 🧑‍💻 **AI workshops** · I run hands-on workshops and studio sessions for students at IIT Roorkee.
 - 🚀 **E-Cell IIT Roorkee** · I coordinate founder outreach and startup participation for E-Summit’s Startup Expo.
