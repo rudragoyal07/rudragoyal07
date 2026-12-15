@@ -14,7 +14,7 @@ I build interactive websites and use Python for **3D graphics** and **computer v
 
 ## Highlights
 
-<img align="right" width="46%" src="./assets/snack-break.gif" alt="A little bear munching on Kurkure">
+<img align="right" width="50%" src="./assets/snack-break.gif" alt="A little bear munching on Kurkure">
 
 🎓 **[OPJEMS Scholar, 2026](https://opjems.com/src/pdf/engineering-list.pdf#page=1)**<br>
 My **STEELLITE** proposal pairs steel sheets with a recycled polymer honeycomb core to make truck bodies lighter.
@@ -23,10 +23,10 @@ My **STEELLITE** proposal pairs steel sheets with a recycled polymer honeycomb c
 I run hands-on workshops and studio sessions for&nbsp;students&nbsp;at&nbsp;IIT&nbsp;Roorkee.
 
 🚀 **E-Cell IIT Roorkee**<br>
-I coordinate founder outreach and startup participation for&nbsp;E-Summit’s&nbsp;Startup&nbsp;Expo.
+I coordinate founder outreach and startup participation for&nbsp;E‑Summit’s&nbsp;Startup&nbsp;Expo.
 
 🏠 **HOMA**<br>
-As a **Development Intern**, I helped build the household management platform, including recurring tasks, task history and notes.
+As a **Development Intern**, I helped build the household management platform, including recurring tasks, task&nbsp;history&nbsp;and&nbsp;notes.
 
 ## Selected projects
 
