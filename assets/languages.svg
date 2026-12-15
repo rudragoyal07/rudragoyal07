@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 404 204" width="404" height="204"
   role="img" aria-labelledby="title desc" font-family="Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif">
 <title id="title">Languages</title>
-<desc id="desc">Public source bytes excluding forks and the profile repository. JavaScript 72.5%, CSS 14.2%, HTML 13.3%</desc>
+<desc id="desc">Public source bytes excluding forks and the profile repository. JavaScript 46.5%, TypeScript 35.9%, CSS 9.1%, HTML 8.5%</desc>
 <defs>
   <linearGradient id="panel" x2="1" y2="1">
     <stop stop-color="#111a34"/><stop offset="1" stop-color="#080c19"/>
@@ -13,19 +13,23 @@
 </defs>
 <rect x=".5" y=".5" width="403" height="203" rx="12" fill="url(#panel)" stroke="#313959"/>
 <text x="22" y="33" font-size="19" fill="#bfabff" font-weight="700" text-anchor="start">Languages</text>
-<text x="22" y="54" font-size="12.5" fill="#b5c4de" font-weight="400" text-anchor="start">4 repositories · by file size · forks excluded</text>
+<text x="22" y="54" font-size="12.5" fill="#b5c4de" font-weight="400" text-anchor="start">5 repositories · by file size · forks excluded</text>
 <g clip-path="url(#bar)">
-<rect x="22.000" y="73" width="259.166" height="12" fill="#fbce5e"/>
-<rect x="283.166" y="73" width="49.126" height="12" fill="#a88afa"/>
-<rect x="334.292" y="73" width="47.708" height="12" fill="#60e4d6"/>
+<rect x="22.000" y="73" width="165.272" height="12" fill="#fbce5e"/>
+<rect x="189.272" y="73" width="127.424" height="12" fill="#a88afa"/>
+<rect x="318.696" y="73" width="30.760" height="12" fill="#60e4d6"/>
+<rect x="351.456" y="73" width="30.544" height="12" fill="#80baff"/>
 </g>
-<circle cx="28" cy="110" r="5" fill="#fbce5e"/>
-<text x="45" y="115" font-size="14.5" fill="#f7f9ff" font-weight="500" text-anchor="start">JavaScript</text>
-<text x="381" y="115" font-size="15" fill="#f7f9ff" font-weight="650" text-anchor="end">72.5%</text>
-<circle cx="28" cy="140" r="5" fill="#a88afa"/>
-<text x="45" y="145" font-size="14.5" fill="#f7f9ff" font-weight="500" text-anchor="start">CSS</text>
-<text x="381" y="145" font-size="15" fill="#f7f9ff" font-weight="650" text-anchor="end">14.2%</text>
-<circle cx="28" cy="170" r="5" fill="#60e4d6"/>
-<text x="45" y="175" font-size="14.5" fill="#f7f9ff" font-weight="500" text-anchor="start">HTML</text>
-<text x="381" y="175" font-size="15" fill="#f7f9ff" font-weight="650" text-anchor="end">13.3%</text>
+<circle cx="28" cy="103" r="5" fill="#fbce5e"/>
+<text x="45" y="108" font-size="14.5" fill="#f7f9ff" font-weight="500" text-anchor="start">JavaScript</text>
+<text x="381" y="108" font-size="15" fill="#f7f9ff" font-weight="650" text-anchor="end">46.5%</text>
+<circle cx="28" cy="128" r="5" fill="#a88afa"/>
+<text x="45" y="133" font-size="14.5" fill="#f7f9ff" font-weight="500" text-anchor="start">TypeScript</text>
+<text x="381" y="133" font-size="15" fill="#f7f9ff" font-weight="650" text-anchor="end">35.9%</text>
+<circle cx="28" cy="153" r="5" fill="#60e4d6"/>
+<text x="45" y="158" font-size="14.5" fill="#f7f9ff" font-weight="500" text-anchor="start">CSS</text>
+<text x="381" y="158" font-size="15" fill="#f7f9ff" font-weight="650" text-anchor="end">9.1%</text>
+<circle cx="28" cy="178" r="5" fill="#80baff"/>
+<text x="45" y="183" font-size="14.5" fill="#f7f9ff" font-weight="500" text-anchor="start">HTML</text>
+<text x="381" y="183" font-size="15" fill="#f7f9ff" font-weight="650" text-anchor="end">8.5%</text>
 </svg>
